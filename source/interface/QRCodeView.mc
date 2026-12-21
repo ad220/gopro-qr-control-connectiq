@@ -16,10 +16,14 @@ class QRCodeView extends WatchUi.View {
 
         self.data = data;
         self.qr = new QRCode(data.command, null, data.matrix);
-        if (!qr.isReady()) {
-            var view = new UI.LoadingView(null, Rez.Drawables.LoadingQR, qr, method(:onReady));
-            pushView(view, new UI.LoadingDlgt(), SLIDE_LEFT);
-        }
+    }
+
+    function onShow() as Void {
+        if (qr.isReady()) { return; }
+
+        System.println("loading");
+        var view = new UI.LoadingView(null, Rez.Drawables.LoadingQR, qr, method(:onReady));
+        pushView(view, new UI.LoadingDlgt(), SLIDE_LEFT);
     }
 
     function onReady(qr as QRCode) as Void {
@@ -30,6 +34,8 @@ class QRCodeView extends WatchUi.View {
     function onUpdate(dc as Dc) as Void {
         // Call the parent onUpdate function to redraw the layout
         View.onUpdate(dc);
+
+        if (!qr.isReady()) { return; }
 
         var matrix = qr.getMatrix();
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);

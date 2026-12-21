@@ -59,7 +59,7 @@ class QRCode {
     public function update() as Float {
         if (GFMath.GEN_POLYS.size()<29) {
             GFMath.initNextGenPoly();
-            return GFMath.GEN_POLYS.size()/29.0;
+            return GFMath.GEN_POLYS.size() / 30.0;
         } else {
             return compute().toFloat();
         }
@@ -82,7 +82,7 @@ class QRCode {
             placeErrorMaskInfo(codeMatrix);
         }
         processState++;
-        return processState.toFloat()/PROCESSING_STEPS;
+        return processState.toFloat() / PROCESSING_STEPS;
     }
 
     public function isReady() as Boolean {
