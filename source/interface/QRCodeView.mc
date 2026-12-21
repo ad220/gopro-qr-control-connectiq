@@ -3,6 +3,9 @@ import Toybox.Graphics;
 import Toybox.WatchUi;
 import Toybox.Timer;
 
+using Helper.UI as UI;
+using Helper.Screen as Screen;
+
 class QRCodeView extends WatchUi.View {
 
     var data as LabsData;
@@ -13,54 +16,28 @@ class QRCodeView extends WatchUi.View {
 
         self.data = data;
         self.qr = new QRCode(data.command, null, data.matrix);
+        if (!qr.isReady()) {
+            var view = new UI.LoadingView(null, Rez.Drawables.LoadingQR, qr, method(:onReady));
+            pushView(view, new UI.LoadingDlgt(), SLIDE_LEFT);
+        }
     }
 
-    function update() as Void {
-        requestUpdate();
+    function onReady(qr as QRCode) as Void {
+        popView(SLIDE_LEFT);
     }
 
     // Update the view
     function onUpdate(dc as Dc) as Void {
         // Call the parent onUpdate function to redraw the layout
-        if (dc has :setAntiAlias) {
-            dc.setAntiAlias(true);
-        }
         View.onUpdate(dc);
-
-        if (!qr.isReady()) {
-            var width = dc.getWidth();
-            var height = dc.getHeight();
-
-            dc.drawBitmap(0.4*width, 0.4*height, loadResource(Rez.Drawables.LoadingQR) as BitmapType);
-            
-            var progress = 0;
-            if (GFMath.GEN_POLYS.size()<29) {
-                GFMath.initNextGenPoly();
-                progress = GFMath.GEN_POLYS.size()/29.0;
-            } else {
-                progress = qr.compute();
-            }
-            
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawRoundedRectangle(0.25*width, 0.64*height, 0.5*width, 0.06*height, 0xFF);
-            dc.fillRoundedRectangle(0.26*width, 0.65*height, 0.48*width*progress, 0.04*height, 0xFF);
-
-            if (Array has :sort) {
-                requestUpdate();
-            } else {
-                var timer = new Timer.Timer();
-                timer.start(method(:update), 500, false);
-            }
-            return;
-        }
 
         var matrix = qr.getMatrix();
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
         dc.clear();
 
         var size = matrix.size();
-        var pixelSize = (dc.getWidth()/Math.sqrt(2)/size - 0.1).toNumber();
-        var startPos = (dc.getWidth()-(size*pixelSize))/2;
+        var pixelSize = (Screen.WIDTH / Math.sqrt(2) / size - 0.1).toNumber();
+        var startPos = (Screen.WIDTH - (size * pixelSize)) / 2;
         var x;
         var y = startPos;
         for (var i=0; i<size; i++) {

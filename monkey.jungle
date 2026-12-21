@@ -1,1 +1,7 @@
 project.manifest = manifest.xml
+
+base.sourcePath = source
+base.resourcePath = resources/drawables; resources/layouts; resources/lang/eng
+base.lang.fre = resources/lang/fre
+
+base.excludeAnnotations = notif; timer_df

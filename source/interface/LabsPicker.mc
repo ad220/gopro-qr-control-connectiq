@@ -2,10 +2,13 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
+using Helper.UI as UI;
+
 class LabsPickerDelegate extends Menu2InputDelegate {
 
     private var data as LabsData;
     private var key as String;
+    private var selectKey as String?;
     private var parentMenuId as Object;
     private var parentFocus as Number;
 
@@ -55,11 +58,20 @@ class LabsPickerDelegate extends Menu2InputDelegate {
             data.setParam(key, item.getId() as String);
             onBack();
         } else {
-            var key = item.getId() as String;
-            var value = data.params.get(key);
-            var view = new NumInputView(key, value);
-            pushView(view, new NumInputDelegate(view, data), SLIDE_DOWN);
+            selectKey = item.getId() as String;
+            var value = data.params.get(selectKey);
+            var callback = method(:onValue);
+            var view = new UI.NumKeyboard(selectKey);
+            pushView(view, new UI.NumKeyboardDlgt(view, callback, value), SLIDE_DOWN);
         }
+    }
+
+    public function onValue(value as String) as Void {
+        if (value.length() > 0) {
+            var prefix = AppSettings.get("new_xc_prefx") ? "*" : "!M";
+            value = prefix + selectKey as String + "=" + value;
+        }
+        data.setParam(selectKey as String, value);
     }
 
     public function onBack() as Void {

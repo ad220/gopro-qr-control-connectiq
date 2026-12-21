@@ -30,10 +30,10 @@ class LabsMenuDelegate extends Menu2InputDelegate {
                 } else if (data.command.length() > (AppSettings.get("force_qr_v1") ? 17 : 32)) {
                     menu = new ConfirmView(Rez.Strings.ConfirmLong);
                 } else {
-                    if (AppSettings.get("auto_order") and Array has :sort) {
+                    if (AppSettings.get("auto_order")) {
                         data.command = "";
                         var keys = data.params.keys();
-                        keys.sort(null);
+                        Helper.Sort.compatSort(keys as Array, null);
                         for (var i=0; i<keys.size(); i++) {
                             data.command += data.params.get(keys[i]);
                         }
