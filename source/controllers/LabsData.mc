@@ -2,6 +2,9 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.Application;
 
+typedef ValueType as Application.Storage.ValueType;
+
+
 class LabsData {
 
     public var command as String;
@@ -77,7 +80,7 @@ class LabsData {
                 command = command + value;
             }
         } else {
-            var index = command.find(prevParam);
+            var index = command.find(prevParam) as Number;
             command = command.substring(0, index) + value 
                 + command.substring(index + prevParam.length(), command.length());
             if (value.equals("")) {
@@ -104,8 +107,8 @@ class LabsData {
             serializedMatrix.addAll(matrix[i]);
         }
         
-        Application.Storage.setValue("qrcodes", qrcodes);
-        Application.Storage.setValue("paramsOf:"+command, params);
+        Application.Storage.setValue("qrcodes", qrcodes as ValueType);
+        Application.Storage.setValue("paramsOf:"+command, params as ValueType);
         Application.Storage.setValue("matrixOf:"+command, serializedMatrix);
 
         return true;
@@ -115,7 +118,7 @@ class LabsData {
         var qrcodes = Application.Storage.getValue("qrcodes") as Array<String>;
         qrcodes.remove(command);
 
-        Application.Storage.setValue("qrcodes", qrcodes);
+        Application.Storage.setValue("qrcodes", qrcodes as ValueType);
         Application.Storage.deleteValue("paramsOf:"+command);
         Application.Storage.deleteValue("matrixOf:"+command);
     }

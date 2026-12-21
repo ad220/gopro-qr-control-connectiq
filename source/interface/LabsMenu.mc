@@ -2,7 +2,7 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-class LabsMenuDelegate extends Menu2InputDelegate {
+class LabsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var menu as Menu2;
     private var data as LabsData;
@@ -13,7 +13,7 @@ class LabsMenuDelegate extends Menu2InputDelegate {
 
         self.menu = menu;
         self.data = data;
-        firstItemId = menu.getItem(0).getId() as Symbol;
+        firstItemId = (menu.getItem(0) as MenuItem).getId() as Symbol;
     }
 
     public function onSelect(item as MenuItem) as Void {

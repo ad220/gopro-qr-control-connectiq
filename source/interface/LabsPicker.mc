@@ -4,7 +4,7 @@ import Toybox.WatchUi;
 
 using Helper.UI as UI;
 
-class LabsPickerDelegate extends Menu2InputDelegate {
+class LabsPickerDelegate extends WatchUi.Menu2InputDelegate {
 
     private var data as LabsData;
     private var key as String;
