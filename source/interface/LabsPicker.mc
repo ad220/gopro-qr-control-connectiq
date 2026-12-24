@@ -60,6 +60,11 @@ class LabsPickerDelegate extends WatchUi.Menu2InputDelegate {
         } else {
             selectKey = item.getId() as String;
             var value = data.params.get(selectKey);
+            if (value != null) {
+                var equalIdx = value.find("=");
+                value = equalIdx != null ? value.substring(equalIdx+1, value.length()) : "";
+            }
+
             var callback = method(:onValue);
             var view = new UI.NumKeyboard(selectKey);
             pushView(view, new UI.NumKeyboardDlgt(view, callback, value), SLIDE_DOWN);
@@ -72,6 +77,7 @@ class LabsPickerDelegate extends WatchUi.Menu2InputDelegate {
             value = prefix + selectKey as String + "=" + value;
         }
         data.setParam(selectKey as String, value);
+        popView(SLIDE_RIGHT);
     }
 
     public function onBack() as Void {
