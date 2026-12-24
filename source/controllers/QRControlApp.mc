@@ -37,7 +37,7 @@ class QRControlApp extends Application.AppBase {
 
     // Return the initial view of your application here
     function getHomeMenu() as [Views, InputDelegates] {
-        var menu = new WatchUi.Menu2({:title => Rez.Strings.AppName});
+        var menu = new WatchUi.Menu2({:title => Rez.Strings.AppName, :footer => "v1.4.0"});
         return [ menu, new MainMenuDelegate(menu) ];
     }
 
