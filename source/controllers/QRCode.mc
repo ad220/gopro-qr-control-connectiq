@@ -25,7 +25,6 @@ class QRCode {
     private var codeWords as ByteArray;
     private var codeMatrix as QRMatrix;
 
-// TODO: auto-ecc
     public function initialize(data as String, ecc as Char?, pregenMatrix as Array<ByteArray>?) {
         self.data = data;
         self.version = 0;
@@ -57,6 +56,15 @@ class QRCode {
         return ECC_TABLE[i].toChar();
     }
 
+    public function update() as Float {
+        if (GFMath.GEN_POLYS.size()<29) {
+            GFMath.initNextGenPoly();
+            return GFMath.GEN_POLYS.size() / 30.0;
+        } else {
+            return compute().toFloat();
+        }
+    }
+
     public function compute() as Numeric {
         if (isReady()) {
             return 1;
@@ -74,7 +82,7 @@ class QRCode {
             placeErrorMaskInfo(codeMatrix);
         }
         processState++;
-        return processState.toFloat()/PROCESSING_STEPS;
+        return processState.toFloat() / PROCESSING_STEPS;
     }
 
     public function isReady() as Boolean {

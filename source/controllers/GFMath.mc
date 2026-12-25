@@ -3,7 +3,7 @@ import Toybox.Lang;
 module GFMath {
     const LOG = []b;
     const EXP = []b;
-    const GEN_POLYS = [[1]b];
+    const GEN_POLYS = [[1]b] as Array<ByteArray>;
     
     function initMath() as Void {
         // Init tables
@@ -26,12 +26,12 @@ module GFMath {
     }
 
     (:typecheck(false))
-    function mul(a as Char, b as Char) as Char {
+    function mul(a as Number, b as Number) as Number {
         return a!=0 && b!=0 ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
     }
 
     (:typecheck(false))
-    function div(a as Char, b as Char) as Char {
+    function div(a as Number, b as Number) as Number {
         return EXP[(LOG[a] + LOG[b] * 254) % 255];
     }
 
@@ -42,7 +42,7 @@ module GFMath {
             coeffs.add(0);
             for (var j=0; j<=i; j++) {
                 if (j<polyA.size() and i-j<polyB.size()) {
-                    coeffs[i] ^= mul(polyA[j] as Char, polyB[i-j] as Char) as Number;
+                    coeffs[i] ^= mul(polyA[j], polyB[i-j]);
                 }
             }
         }
@@ -54,7 +54,7 @@ module GFMath {
         var quotientLength = dividend.size()-divisor.size()+1;
         for (var i=0; i<quotientLength; i++) {
             if (rest[0]!=0) {
-                var factor = div(rest[0] as Char, divisor[0] as Char);
+                var factor = div(rest[0], divisor[0]);
                 var subtr = polyMul(divisor, [factor]b);
                 while (subtr.size()<rest.size()) {subtr.add(0);}
                 for (var j=0; j<rest.size(); j++) {

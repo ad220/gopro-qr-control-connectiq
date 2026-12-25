@@ -11,16 +11,8 @@ A ConnectIQ widget which can generate QR codes to control a Labs enabled GoPro c
 
 
 ## Installation
-The widget probably won't be available on the [Garmin Connect IQ store](https://apps.garmin.com/apps/3d483b55-7a79-4fad-a6cc-aa8ce19924e1) because according to GoPro, "Labs is an experimental platform and is not to be consumer facing". Thus, you will have to install (side-load) it from the GitHub released iq file or to build it yourself from the source. Instructions for the latter are provided in Garmin's [documentation](https://developer.garmin.com/connect-iq/connect-iq-basics/).
-
-### Install from a GitHub release
-1. Download [latest release](https://github.com/ad220/gopro-qr-control-connectiq/releases/latest) from GitHub
-2. Connect your watch to your computer using a USB cable
-3. Find your device in Garmin's [Device Reference](https://developer.garmin.com/connect-iq/device-reference/)
-4. Scroll down to "Part Number" and write it down
-5. Unzip the .iq release file (it works with 7Zip)
-6. Open the folder named after your part number
-7. Copy the .prg file to your device's "GARMIN/APPS" directory
+- [Garmin ConnectIQ Store](https://apps-developer.garmin.com/apps/3d483b55-7a79-4fad-a6cc-aa8ce19924e1)
+- [GitHub Release](https://github.com/ad220/gopro-qr-control-connectiq/releases/latest) (check [this guide](https://gist.github.com/ad220/78b7792e5f7b51640c33e606d8188843))
 
 ## How to use it
 The user interface is pretty straight-forward: press new qr code to enter the settings menu. There you can select any setting to pass to the gopro when it will scan the qr code. Generating the first qr code after starting the app takes a bit longer than the next ones. On my end with a Forerunner 955, it never took longer than 15 seconds. Once generated, you can save the code so that it will almost show up instantly next time you need it.
@@ -37,6 +29,9 @@ All the different parameters should be described in [doc/LABS.md](doc/LABS.md), 
 ![](doc/screenshots/qr_code.png)
 
 ## Changelog
+
+### v1.4
+- Add support for new devices
 
 ### v1.3
 - Add glance view

@@ -3,13 +3,14 @@ import Toybox.System;
 import Toybox.WatchUi;
 import Toybox.Application;
 
+typedef SettingsDict as Dictionary<String, Boolean or Number>;
 class AppSettings extends WatchUi.Menu2InputDelegate {
 
-    (:initialized) private static var settings as Dictionary<String,Boolean>;
+    (:initialized) private static var settings as SettingsDict;
 
     public static function init() as Void {
-        var result = Application.Storage.getValue("settings") as Dictionary<String, Boolean>?;
-        var def = Application.loadResource(Rez.JsonData.DefaultSettings) as Dictionary<String, Boolean>;
+        var result = Application.Storage.getValue("settings") as SettingsDict?;
+        var def = Application.loadResource(Rez.JsonData.DefaultSettings) as SettingsDict;
         if (result == null) {
             result = def;
         } else if (result.get("version") as Number < def.get("version") as Number) {
@@ -21,13 +22,13 @@ class AppSettings extends WatchUi.Menu2InputDelegate {
             }
             result = def;
         }
-        settings = result;
+        settings = result as SettingsDict;
     }
 
     public static function get(key as String?) as Boolean {
-        if (key == null) { return false; }
+        if (key == null or key == "version") { return false; }
 
-        var result = settings.get(key);
+        var result = settings.get(key) as Boolean?;
         if (result == null) {
             System.println("Unknown setting key");
             return false;
@@ -58,7 +59,7 @@ class AppSettings extends WatchUi.Menu2InputDelegate {
     }
 
     public function onBack() as Void {
-        Application.Storage.setValue("settings", settings);
+        Application.Storage.setValue("settings", settings as ValueType);
         getApp().returnHome();
     }
 

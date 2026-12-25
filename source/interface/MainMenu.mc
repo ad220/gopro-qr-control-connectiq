@@ -12,7 +12,7 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
         var qrcodes = Application.Storage.getValue("qrcodes") as Array<String>?;
         if (qrcodes == null) {
             qrcodes = [] as Array<String>;
-            Application.Storage.setValue("qrcodes", qrcodes);
+            Application.Storage.setValue("qrcodes", qrcodes as ValueType);
         }
 
         var newIcon = new Bitmap({
